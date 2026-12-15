@@ -61,7 +61,8 @@ extension LimechatWidgetView: WKScriptMessageHandler {
               let body = message.body as? [String: Any] else {
             return
         }
-        
+        delegate?.widgetDidReceiveEvent(body)
+
         if let event = (body["event"] as? String) ?? (body["type"] as? String) {
             switch event {
             case "close-widget":
@@ -74,6 +75,8 @@ extension LimechatWidgetView: WKScriptMessageHandler {
                 if firstReady { delegate?.widgetDidLoad() }
             case "open-url":
                 openLink(from: body)
+            case "widget-back":
+                delegate?.widgetDidPressBack()
             case "unread_count":
                 if let count = body["count"] as? Int {
                     delegate?.widgetDidReceiveUnreadCount(count)

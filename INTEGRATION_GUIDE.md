@@ -371,6 +371,8 @@ protocol LimechatWidgetDelegate: AnyObject {
     func widgetDidReceiveUnreadCount(_ count: Int) // optional
     func widgetDidChangeConversationToken(_ token: String) // optional
     func widgetShouldOpenLink(_ link: WidgetLink) -> Bool // optional, needs nativeLinkHandling
+    func widgetDidPressBack() // optional
+    func widgetDidReceiveEvent(_ event: [String: Any]) // optional
 }
 ```
 
@@ -386,6 +388,8 @@ At ready the SDK sends the verified `set-user` event, held attributes, then a he
 | `widgetDidReceiveUnreadCount` | the widget reported a new unread count |
 | `widgetDidChangeConversationToken` | the widget reported a conversation token |
 | `widgetShouldOpenLink` | a product link was tapped, with `nativeLinkHandling: true`. Return `true` if you opened it, otherwise the SDK opens it in Safari |
+| `widgetDidPressBack` | the visitor tapped the widget's back button. The SDK does nothing else |
+| `widgetDidReceiveEvent` | every message from the widget, as sent |
 | `widgetDidReceiveMessage` | any other widget event |
 
 ### WidgetError

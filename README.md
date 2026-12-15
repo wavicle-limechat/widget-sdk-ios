@@ -177,6 +177,8 @@ At ready the SDK sends, in this order: the verified `set-user` event, held attri
 | `widgetDidReceiveUnreadCount` | the widget reported a new unread count |
 | `widgetDidChangeConversationToken` | the widget reported a conversation token |
 | `widgetShouldOpenLink` | a product link was tapped, with `nativeLinkHandling: true`. Return `true` if you opened it, otherwise the SDK opens it in Safari |
+| `widgetDidPressBack` | the visitor tapped the widget's back button. The SDK does nothing else, so you decide: close the widget, ask the visitor, or ignore it |
+| `widgetDidReceiveEvent` | every message from the widget, as sent. Useful for logging |
 | `widgetDidReceiveMessage` | any other widget event |
 
 ### Floating Widget Icon Customization
