@@ -10,9 +10,13 @@ public protocol LimechatWidgetDelegate: AnyObject {
     /// Called when the widget reports a new conversation token (`set-cw-conversation`).
     /// Same as android `WidgetCallback.onConversationTokenChange`.
     func widgetDidChangeConversationToken(_ token: String)
+    /// Called when a product link is tapped, with `nativeLinkHandling: true`.
+    /// Return true if you opened it. Otherwise the SDK opens it in Safari.
+    func widgetShouldOpenLink(_ link: WidgetLink) -> Bool
 }
 
 public extension LimechatWidgetDelegate {
     func widgetDidReceiveUnreadCount(_ count: Int) {}
     func widgetDidChangeConversationToken(_ token: String) {}
+    func widgetShouldOpenLink(_ link: WidgetLink) -> Bool { false }
 }

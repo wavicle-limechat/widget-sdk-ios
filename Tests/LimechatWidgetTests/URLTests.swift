@@ -37,6 +37,16 @@ final class URLTests: XCTestCase {
         XCTAssertEqual(value("color_scheme", c.widgetURL), "dark")
     }
 
+    func testLinkHandlingIsOffByDefault() {
+        XCTAssertNil(value("link_handling", WidgetConfiguration(websiteToken: "tok").widgetURL))
+    }
+
+    func testNativeLinkHandlingAddsLinkHandling() {
+        let url = WidgetConfiguration(websiteToken: "tok", colorScheme: .light, nativeLinkHandling: true).widgetURL
+        XCTAssertEqual(url?.absoluteString,
+                       "https://app.limechat.ai/widget?website_token=tok&platform=ios&locale=en&color_scheme=light&link_handling=native")
+    }
+
     func testURLSendsPlatformIosAndNoSdkVersion() {
         let url = WidgetConfiguration(websiteToken: "tok").widgetURL
         XCTAssertEqual(value("platform", url), "ios")

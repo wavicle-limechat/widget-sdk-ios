@@ -33,6 +33,9 @@ public struct WidgetConfiguration {
     
     /// Hides the attachment button in the widget (`hide_file_picker`)
     public let hideFilePicker: Bool
+
+    /// Sends product link taps to `widgetShouldOpenLink(_:)` (`link_handling=native`). Default false
+    public let nativeLinkHandling: Bool
     
     /// Color scheme options
     @available(*, deprecated, message: "Ignored by the widget. Will be removed in the next major release.")
@@ -115,7 +118,8 @@ public struct WidgetConfiguration {
         conversationToken: String? = nil,
         onConversationTokenChange: ((String) -> Void)? = nil,
         instanceId: String? = nil,
-        hideFilePicker: Bool = false
+        hideFilePicker: Bool = false,
+        nativeLinkHandling: Bool = false
     ) {
         self.websiteToken = websiteToken
         self.locale = locale
@@ -127,6 +131,7 @@ public struct WidgetConfiguration {
         self.onConversationTokenChange = onConversationTokenChange
         self.instanceId = instanceId
         self.hideFilePicker = hideFilePicker
+        self.nativeLinkHandling = nativeLinkHandling
     }
 }
 
@@ -152,7 +157,8 @@ extension WidgetConfiguration {
             conversationToken: token,
             onConversationTokenChange: onConversationTokenChange,
             instanceId: instanceId,
-            hideFilePicker: hideFilePicker
+            hideFilePicker: hideFilePicker,
+            nativeLinkHandling: nativeLinkHandling
         )
     }
     

@@ -72,6 +72,8 @@ extension LimechatWidgetView: WKScriptMessageHandler {
                 let firstReady = markWidgetReady()
                 handleConversationTokenUpdate(body["cw_conversation"] as? String)
                 if firstReady { delegate?.widgetDidLoad() }
+            case "open-url":
+                openLink(from: body)
             case "unread_count":
                 if let count = body["count"] as? Int {
                     delegate?.widgetDidReceiveUnreadCount(count)
@@ -82,5 +84,14 @@ extension LimechatWidgetView: WKScriptMessageHandler {
         } else {
             delegate?.widgetDidReceiveMessage(body)
         }
+    }
+}
+
+extension LimechatWidgetView {
+    /// The app gets the link first. If it does not open it, the SDK opens it in Safari
+    func openLink(from message: [String: Any]) {
+        guard let link = WidgetLink(message: message) else { return }
+        if delegate?.widgetShouldOpenLink(link) == true { return }
+        UIApplication.shared.open(link.url)
     }
 }

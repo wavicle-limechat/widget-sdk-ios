@@ -19,6 +19,11 @@ extension WidgetConfiguration {
             URLQueryItem(name: "locale", value: locale),
             URLQueryItem(name: "color_scheme", value: resolvedColorScheme.rawValue)
         ]
+
+        // opt-in: the widget sends link taps to the app as open-url events
+        if nativeLinkHandling {
+            queryItems.append(URLQueryItem(name: "link_handling", value: "native"))
+        }
         
         if let customAttributes = customAttributes,
            !customAttributes.isEmpty,
