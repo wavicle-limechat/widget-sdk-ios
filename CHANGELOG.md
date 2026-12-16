@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.2.1]
+## [0.2.1] - 2026-12-16
 
 ### Added
 - `WidgetConfiguration.nativeLinkHandling` (default `false`) and the `widgetShouldOpenLink(_:)` delegate method. With it on, product link taps go to `widgetShouldOpenLink`. Return `true` if you opened the link, otherwise the SDK opens it in Safari.
