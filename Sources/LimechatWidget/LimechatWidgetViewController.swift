@@ -167,6 +167,18 @@ extension LimechatWidgetViewController: LimechatWidgetDelegate {
         onLiveToken?(token)
         widgetDelegate?.widgetDidChangeConversationToken(token)
     }
+
+    public func widgetShouldOpenLink(_ link: WidgetLink) -> Bool {
+        widgetDelegate?.widgetShouldOpenLink(link) ?? false
+    }
+
+    public func widgetDidPressBack() {
+        widgetDelegate?.widgetDidPressBack()
+    }
+
+    public func widgetDidReceiveEvent(_ event: [String: Any]) {
+        widgetDelegate?.widgetDidReceiveEvent(event)
+    }
 }
 
 extension LimechatWidgetViewController {

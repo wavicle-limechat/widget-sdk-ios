@@ -90,7 +90,8 @@ let configuration = WidgetConfiguration(
     user: user,                          // Optional
     customAttributes: ["key": "value"],  // Optional
     instanceId: "user-42",               // Optional, key for the stored token. Use one per logged-in user
-    hideFilePicker: false                // Optional, hides the attachment button
+    hideFilePicker: false,               // Optional, hides the attachment button
+    nativeLinkHandling: true             // Optional, sends product link taps to widgetShouldOpenLink (default false)
 )
 ```
 
@@ -175,6 +176,9 @@ At ready the SDK sends, in this order: the verified `set-user` event, held attri
 | `widgetDidRequestClose` | the widget asked to close |
 | `widgetDidReceiveUnreadCount` | the widget reported a new unread count |
 | `widgetDidChangeConversationToken` | the widget reported a conversation token |
+| `widgetShouldOpenLink` | a product link was tapped, with `nativeLinkHandling: true`. Return `true` if you opened it, otherwise the SDK opens it in Safari |
+| `widgetDidPressBack` | the visitor tapped the widget's back button. The SDK does nothing else, so you decide: close the widget, ask the visitor, or ignore it |
+| `widgetDidReceiveEvent` | every message from the widget, as sent. Useful for logging |
 | `widgetDidReceiveMessage` | any other widget event |
 
 ### Floating Widget Icon Customization
@@ -237,8 +241,17 @@ extension YourViewController: LimechatWidgetDelegate {
 
     // optional
     func widgetDidChangeConversationToken(_ token: String) {}
+
+    // optional, needs nativeLinkHandling: true
+    func widgetShouldOpenLink(_ link: WidgetLink) -> Bool {
+        guard let productId = link.product?.id else { return false }
+        showProduct(productId)
+        return true
+    }
 }
 ```
+
+`link` has `url`, `source`, `linkType`, `label` and `product` (`id`, `variantId`, `title`, `url`).
 
 `WidgetError` has two cases, `configurationError` and `webViewError`. A main frame http error of 400 or more arrives as `webViewError("HTTP error: <status>")`. If you switch over `WidgetError`, handle both.
 

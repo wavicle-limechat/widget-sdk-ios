@@ -276,6 +276,7 @@ struct ContentView: View {
 | `onConversationTokenChange` | ((String) -> Void)? | External token management. When set, the SDK does not persist tokens | No |
 | `instanceId` | String? | Storage key for the managed token (default: "default") | No |
 | `hideFilePicker` | Bool | Hides the attachment button in the widget | No (default: false) |
+| `nativeLinkHandling` | Bool | Sends product link taps to `widgetShouldOpenLink(_:)` | No (default: false) |
 
 ### User Object
 
@@ -369,6 +370,9 @@ protocol LimechatWidgetDelegate: AnyObject {
     func widgetDidReceiveMessage(_ message: [String: Any])
     func widgetDidReceiveUnreadCount(_ count: Int) // optional
     func widgetDidChangeConversationToken(_ token: String) // optional
+    func widgetShouldOpenLink(_ link: WidgetLink) -> Bool // optional, needs nativeLinkHandling
+    func widgetDidPressBack() // optional
+    func widgetDidReceiveEvent(_ event: [String: Any]) // optional
 }
 ```
 
@@ -383,6 +387,9 @@ At ready the SDK sends the verified `set-user` event, held attributes, then a he
 | `widgetDidRequestClose` | the widget asked to close |
 | `widgetDidReceiveUnreadCount` | the widget reported a new unread count |
 | `widgetDidChangeConversationToken` | the widget reported a conversation token |
+| `widgetShouldOpenLink` | a product link was tapped, with `nativeLinkHandling: true`. Return `true` if you opened it, otherwise the SDK opens it in Safari |
+| `widgetDidPressBack` | the visitor tapped the widget's back button. The SDK does nothing else |
+| `widgetDidReceiveEvent` | every message from the widget, as sent |
 | `widgetDidReceiveMessage` | any other widget event |
 
 ### WidgetError
