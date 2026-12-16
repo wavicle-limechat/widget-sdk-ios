@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.1]
+
 ### Added
 - `WidgetConfiguration.nativeLinkHandling` (default `false`) and the `widgetShouldOpenLink(_:)` delegate method. With it on, product link taps go to `widgetShouldOpenLink`. Return `true` if you opened the link, otherwise the SDK opens it in Safari.
 - `widgetDidPressBack()` delegate method, called when the visitor taps the widget's back button (`widget-back`). Always on; the default does nothing.
